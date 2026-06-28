@@ -1,0 +1,6 @@
+[
+  { "id": "maps", "name": "Google Maps", "icon": "🗺️", "subtitle": "Szukaj i otwieraj mapy" },
+  { "id": "youtube", "name": "YouTube", "icon": "▶️", "subtitle": "Wideo i streaming" },
+  { "id": "luna", "name": "Amazon Luna", "icon": "🎮", "subtitle": "Cloud gaming" },
+  { "id": "prime", "name": "Prime Video", "icon": "🎬", "subtitle": "Filmy i seriale" }
+]

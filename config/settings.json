@@ -1,0 +1,6 @@
+{
+  "theme": "auto",
+  "fullscreenBestEffort": true,
+  "encryption": "aes-gcm",
+  "requirePinForSensitiveData": false
+}

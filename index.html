@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="description" content="TeslaHub — statyczny launcher webowy inspirowany nowoczesnym interfejsem samochodowym.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <title>TeslaHub</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img" aria-label="TeslaHub" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+                <stop offset="100%" stop-color="#7ee7ff" stop-opacity="0.86"/>
+              </linearGradient>
+            </defs>
+            <rect x="6" y="6" width="52" height="52" rx="18" fill="url(#g1)" opacity="0.14"/>
+            <path d="M20 23h24c0 8-4.5 12-12 12S20 31 20 23Zm11 12h2v11h-2z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">Launcher samochodowy</p>
+          <h1>TeslaHub</h1>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Przełącz motyw">
+          <span class="icon-sun">☀</span>
+        </button>
+        <button id="settingsShortcut" class="pill-btn" type="button">Ustawienia</button>
+      </div>
+    </header>
+
+    <main id="main" class="main-layout">
+      <section class="hero-panel card-surface">
+        <div class="hero-copy">
+          <p class="eyebrow">Priorytet v1</p>
+          <h2>Google Maps jako centrum uruchamiania</h2>
+          <p>Wpisz adres, miejsce lub kategorię i otwórz pełne wyszukiwanie w Google Maps bez używania nieoficjalnych API.</p>
+        </div>
+
+        <form id="mapsSearchForm" class="maps-search" autocomplete="off">
+          <label class="sr-only" for="mapsQuery">Szukaj miejsca</label>
+          <input id="mapsQuery" name="mapsQuery" type="text" placeholder="Np. Warszawa, McDonald, basen" maxlength="120">
+          <button type="submit" class="primary-btn">Szukaj w Maps</button>
+        </form>
+
+        <div class="favorites" aria-label="Ulubione miejsca">
+          <button class="favorite-chip" data-maps-query="Dom">Dom</button>
+          <button class="favorite-chip" data-maps-query="Praca">Praca</button>
+          <button class="favorite-chip" data-maps-query="Supercharger">Supercharger</button>
+          <button class="favorite-chip" data-maps-query="Restauracje">Restauracje</button>
+          <button class="favorite-chip" data-maps-query="Kawiarnie">Kawiarnie</button>
+        </div>
+      </section>
+
+      <section class="tiles-section">
+        <div class="section-head">
+          <p class="eyebrow">Ekran główny</p>
+          <h2>Duże kafelki aplikacji</h2>
+        </div>
+
+        <div id="tilesGrid" class="tiles-grid" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <section id="settingsPanel" class="settings-panel" aria-hidden="true">
+    <div class="settings-backdrop" data-close-settings="true"></div>
+    <div class="settings-dialog card-surface" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Konfiguracja</p>
+          <h2 id="settingsTitle">Ustawienia TeslaHub</h2>
+        </div>
+        <button id="closeSettings" class="icon-btn" type="button" aria-label="Zamknij ustawienia">✕</button>
+      </div>
+
+      <div class="settings-content">
+        <section class="settings-block">
+          <h3>Motyw</h3>
+          <div class="segmented-control" role="radiogroup" aria-label="Wybór motywu">
+            <button class="segment is-active" data-theme-choice="auto" type="button">Auto</button>
+            <button class="segment" data-theme-choice="light" type="button">Light</button>
+            <button class="segment" data-theme-choice="dark" type="button">Dark</button>
+          </div>
+        </section>
+
+        <section class="settings-block">
+          <h3>PIN ochronny</h3>
+          <form id="pinForm" class="stack-form">
+            <label>
+              <span>PIN lub hasło</span>
+              <input id="pinInput" type="password" minlength="4" placeholder="Ustaw PIN do szyfrowania danych">
+            </label>
+            <button class="secondary-btn" type="submit">Zapisz PIN</button>
+          </form>
+          <p class="helper-text">Dane lokalne mogą być szyfrowane przy użyciu Web Crypto API. Wersja v1 zapisuje zaszyfrowany profil w przeglądarce.</p>
+        </section>
+
+        <section class="settings-block">
+          <h3>Własne aplikacje</h3>
+          <form id="customAppForm" class="stack-form">
+            <label>
+              <span>Nazwa</span>
+              <input id="appName" type="text" maxlength="40" placeholder="Np. Canal+">
+            </label>
+            <label>
+              <span>Ikona emoji lub znak</span>
+              <input id="appIcon" type="text" maxlength="4" placeholder="▶">
+            </label>
+            <label>
+              <span>Adres URL</span>
+              <input id="appUrl" type="url" placeholder="https://example.com">
+            </label>
+            <button class="primary-btn" type="submit">Dodaj aplikację</button>
+          </form>
+        </section>
+
+        <section class="settings-block">
+          <h3>Import / eksport</h3>
+          <div class="inline-actions">
+            <button id="exportSettings" class="secondary-btn" type="button">Eksport ustawień</button>
+            <label class="upload-btn secondary-btn">
+              <span>Import ustawień</span>
+              <input id="importSettings" type="file" accept="application/json" hidden>
+            </label>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <template id="tileTemplate">
+    <article class="app-tile card-surface">
+      <button class="tile-button" type="button">
+        <span class="tile-icon" aria-hidden="true"></span>
+        <span class="tile-title"></span>
+        <span class="tile-subtitle"></span>
+      </button>
+    </article>
+  </template>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

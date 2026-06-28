@@ -1,0 +1,17 @@
+{
+  "name": "TeslaHub",
+  "short_name": "TeslaHub",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090b0f",
+  "theme_color": "#090b0f",
+  "lang": "pl",
+  "icons": [
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
